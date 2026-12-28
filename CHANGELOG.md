@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/wyattjoh/dokploy-mcp/compare/dokploy-mcp-v0.9.0...dokploy-mcp-v0.9.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** resolve critical and high dependency advisories ([6db630e](https://github.com/wyattjoh/dokploy-mcp/commit/6db630ea4d234ab23e6a361ca25737ff5d24244a))
+
 ## [0.9.0](https://github.com/wyattjoh/dokploy-mcp/compare/dokploy-mcp-v0.8.0...dokploy-mcp-v0.9.0) (2026-04-19)
 
 
