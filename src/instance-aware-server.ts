@@ -21,14 +21,14 @@ type ClientAwareHandler<T extends Record<string, unknown> = Record<string, unkno
 ) => Promise<{ content: Array<{ type: "text"; text: string }> }>;
 
 export class InstanceAwareServer {
-  private readonly _server: McpServer;
+  private readonly server: McpServer;
 
   constructor(server: McpServer) {
-    this._server = server;
+    this.server = server;
   }
 
   get raw(): McpServer {
-    return this._server;
+    return this.server;
   }
 
   registerTool(name: string, toolConfig: ToolConfig, handler: ClientAwareHandler<any>): void {
@@ -40,7 +40,7 @@ export class InstanceAwareServer {
 
       const augmentedConfig = { ...toolConfig, inputSchema: augmentedSchema };
 
-      this._server.registerTool(
+      this.server.registerTool(
         name,
         augmentedConfig as any,
         async (args: Record<string, unknown>) => {
@@ -50,7 +50,7 @@ export class InstanceAwareServer {
         },
       );
     } else {
-      this._server.registerTool(name, toolConfig as any, async (args: Record<string, unknown>) => {
+      this.server.registerTool(name, toolConfig as any, async (args: Record<string, unknown>) => {
         const client = getClient();
         return handler({ ...args, client });
       });

@@ -38,7 +38,7 @@ Client (Claude Code / Claude mobile)
 Single token (`DOKPLOY_API_TOKEN`) serves both purposes:
 
 - **Client auth (HTTP mode):** Clients send the token as `Authorization: Bearer
-<token>`. The server validates using timing-safe comparison.
+  <token>`. The server validates using timing-safe comparison.
 - **Dokploy API auth:** The server forwards the same token as `x-api-key` to all
   Dokploy API requests.
 
